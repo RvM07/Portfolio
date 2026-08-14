@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+html,
+body {
+    color: white;
+}
+
+#tilt {
+    position: relative;
+    perspective: 1000px;
+}
+
+#section2 {
+    position: relative;
+    perspective: 4000px;
+}
+
+#section4 {
+    position: relative;
+    perspective: 4000px;
+}
+
+.txt {
+    transform-origin: 60% 100%;
+}
+.txt2 {
+    transform-origin: 60% 100%;
+}
+
+#tiltdiv {
+    width: fit-content;
+}
