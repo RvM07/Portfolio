@@ -148,7 +148,7 @@ const Page6 = () => {
                       href="mailto:reeteshmore07@gmail.com"
                       className="text-black font-[Poppins] font-medium hover:text-orange-500 transition-colors text-sm sm:text-base"
                     >
-                      reeteshmore07@gmail.com
+                      reeteshmore24@gmail.com
                     </a>
                   </div>
                 </div>
