@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
+/* ===== Base ===== */
+html {
+    scroll-behavior: smooth;
+}
+
 html,
 body {
     color: white;
+    overflow-x: hidden;
 }
 
+/* ===== Page1 Tilt Card ===== */
 #tilt {
     position: relative;
     perspective: 1000px;
 }
 
+#tiltdiv {
+    width: fit-content;
+}
+
+/* ===== Text Scroll Animations ===== */
 #section2 {
     position: relative;
     perspective: 4000px;
@@ -23,10 +35,464 @@ body {
 .txt {
     transform-origin: 60% 100%;
 }
+
 .txt2 {
     transform-origin: 60% 100%;
 }
 
-#tiltdiv {
-    width: fit-content;
+/* ===== Mobile Menu Overlay ===== */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.menu-overlay .menu-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: white;
+    background: none;
+    border: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+    z-index: 101;
+}
+
+.menu-overlay .menu-close:hover {
+    transform: rotate(90deg);
+    color: #f97316;
+}
+
+.menu-overlay nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.menu-overlay nav a {
+    font-family: 'Impact', sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    text-transform: uppercase;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.menu-overlay nav a:hover {
+    color: #f97316;
+    transform: translateX(10px);
+}
+
+.menu-overlay nav a.menu-link-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Project Cards ===== */
+.project-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(249, 115, 22, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.project-card .card-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 30%,
+        rgba(249, 115, 22, 0.04) 50%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .card-shine {
+    opacity: 1;
+}
+
+.project-card .card-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.project-card .card-number {
+    font-family: 'Impact', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.04);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    transition: color 0.4s ease;
+}
+
+.project-card:hover .card-number {
+    color: rgba(249, 115, 22, 0.1);
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    background: rgba(249, 115, 22, 0.12);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.project-tag:hover {
+    background: rgba(249, 115, 22, 0.25);
+    transform: scale(1.05);
+}
+
+/* ===== Contact Form Glassmorphism ===== */
+.glass-form {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    outline: none;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-input:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.glass-input:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+textarea.glass-input {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.35);
+    filter: brightness(1.1);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== Contact Info Card ===== */
+.contact-info-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-info-card:hover {
+    border-color: rgba(249, 115, 22, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ===== Footer ===== */
+.footer {
+    position: relative;
+    background: #0a0a0a;
+    overflow: hidden;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(249, 115, 22, 0.5),
+        transparent
+    );
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: #f97316;
+    transform: translateY(-2px);
+}
+
+.footer-social {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.footer-social:hover {
+    border-color: #f97316;
+    color: #f97316;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.2);
+}
+
+/* ===== Section Divider ===== */
+.section-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #f97316;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.section-label::before {
+    content: '';
+    width: 2rem;
+    height: 2px;
+    background: #f97316;
+    border-radius: 1px;
+}
+
+/* ===== Light Theme Project Cards ===== */
+.project-card-light {
+    position: relative;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                border-color 0.4s ease;
+}
+
+.project-card-light:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(249, 115, 22, 0.12),
+                0 8px 24px rgba(0, 0, 0, 0.05);
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.project-card-light .card-shine-light {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 30%,
+        rgba(249, 115, 22, 0.08) 50%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card-light:hover .card-shine-light {
+    opacity: 1;
+}
+
+.project-card-light .card-content {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.project-card-light .card-number-light {
+    font-family: 'Impact', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: #e2e8f0;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    transition: color 0.4s ease;
+}
+
+.project-card-light:hover .card-number-light {
+    color: rgba(249, 115, 22, 0.2);
+}
+
+.project-tag-light {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    background: #fff7ed;
+    color: #ea580c;
+    border: 1px solid #ffedd5;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.project-tag-light:hover {
+    background: #ffedd5;
+    transform: scale(1.05);
+}
+
+/* ===== Light Theme Contact Form ===== */
+.contact-form-light {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.5rem;
+}
+
+.contact-input-light {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+}
+
+.contact-input-light::placeholder {
+    color: #94a3b8;
+}
+
+.contact-input-light:focus {
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.contact-input-light:hover:not(:focus) {
+    border-color: #94a3b8;
+}
+
+textarea.contact-input-light {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.contact-card-light {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-card-light:hover {
+    border-color: rgba(249, 115, 22, 0.3);
+    transform: translateY(-3px);
+}
+
+.social-icon-light {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.social-icon-light:hover {
+    border-color: #f97316;
+    color: #f97316;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.15);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .menu-overlay nav a {
+        font-size: clamp(1.5rem, 8vw, 2.5rem);
+    }
 }
